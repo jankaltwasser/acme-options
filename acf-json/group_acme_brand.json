@@ -1,0 +1,82 @@
+{
+    "key": "group_acme_brand",
+    "title": "Marke",
+    "fields": [
+        {
+            "key": "field_acme_palette",
+            "label": "Farbwelt",
+            "name": "acme_palette",
+            "type": "radio",
+            "instructions": "Gilt für Buttons, Links und Flächen.",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "acme-swatches",
+                "id": ""
+            },
+            "choices": {
+                "ink": "Indigo",
+                "ocean": "Petrol",
+                "garnet": "Granat"
+            },
+            "layout": "horizontal",
+            "return_format": "value"
+        },
+        {
+            "key": "field_acme_radius",
+            "label": "Ecken",
+            "name": "acme_radius",
+            "type": "range",
+            "instructions": "0 = eckig.",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "append": "px",
+            "step": 1
+        },
+        {
+            "key": "field_acme_preview",
+            "label": "Vorschau",
+            "name": "",
+            "type": "message",
+            "message": "<div class=\"acme-preview\"><b>Beispielkarte</b><span>So wirken Farbwelt und Ecken.</span><i>Button</i></div>",
+            "esc_html": 0,
+            "new_lines": ""
+        },
+        {
+            "key": "field_acme_logo",
+            "label": "Logo",
+            "name": "acme_logo",
+            "type": "image",
+            "instructions": "Leer lassen: Der Name der Website wird gezeigt.",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "mime_types": "png,webp,jpg"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acme-brand"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "modified": 1797933600
+}

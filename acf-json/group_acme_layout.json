@@ -1,0 +1,53 @@
+{
+    "key": "group_acme_layout",
+    "title": "Layout",
+    "fields": [
+        {
+            "key": "field_acme_container",
+            "label": "Maximale Seitenbreite",
+            "name": "acme_container",
+            "type": "number",
+            "instructions": "Von 960 bis 1600 Pixel.",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "append": "px",
+            "step": 1
+        },
+        {
+            "key": "field_acme_sticky_header",
+            "label": "Header beim Scrollen",
+            "name": "acme_sticky_header",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "ui_on_text": "Fest",
+            "ui_off_text": "Scrollt mit"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acme-layout"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "modified": 1797933600
+}

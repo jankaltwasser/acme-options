@@ -1,0 +1,103 @@
+/* Gilt nur unter body.acme-admin. Menü, Adminleiste und andere Plugins bleiben unberührt. */
+.acme-admin {
+	--ink: #14141a;
+	--muted: #5f6069;
+	--line: #e3e3e8;
+	--field: #868792;
+	--soft: #f6f6f9;
+	--brand: #4338ca;
+	--round: 10px;
+	--gutter: 40px;
+	background: #fff;
+}
+
+/* 1. Rahmen */
+.acme-admin #wpcontent { padding-left: 0; }
+.acme-admin .wrap { max-width: 1120px; margin: 0; padding: 32px var(--gutter); box-sizing: border-box; }
+.acme-admin .wrap > h1 { margin: 0 0 20px; padding: 0; color: var(--ink); font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.acme-admin #screen-meta-links { display: none; }
+.acme-admin #wpbody-content > .notice, .acme-admin .wrap .notice { margin: 0 0 20px; border-width: 1px 1px 1px 4px; border-radius: 8px; box-shadow: none; }
+
+/* 2. Kopfbereich */
+.acme-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; padding: 0 var(--gutter); border-bottom: 1px solid var(--line); background: var(--soft); }
+.acme-logo { color: var(--ink); font-size: 18px; letter-spacing: .08em; }
+.acme-header nav { display: flex; gap: 24px; overflow-x: auto; }
+.acme-header a { flex: none; padding: 20px 0 18px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+.acme-header a:hover { color: var(--ink); }
+.acme-header a[aria-current] { border-color: var(--brand); color: var(--ink); }
+.acme-admin :is(.acme-header a, .acme-card a, .button, .acme-reset):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; box-shadow: none; }
+
+/* 3. ACF-Seite: links eine Karte, rechts der Speichern-Button, der sichtbar bleibt */
+.acme-admin #poststuff { min-width: 0; padding: 0; }
+.acme-admin #poststuff #post-body { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: start; margin: 0; }
+.acme-admin #poststuff #post-body::before, .acme-admin #poststuff #post-body::after { content: none; }
+.acme-admin #poststuff #post-body .postbox-container { float: none; width: auto; min-width: 0; margin: 0; }
+.acme-admin #poststuff #post-body #postbox-container-1 { position: sticky; top: 52px; order: 2; }
+.acme-admin #poststuff #post-body #side-sortables { width: auto; min-height: 0; }
+.acme-admin .postbox-header { display: none; }
+.acme-admin .postbox.closed .inside { display: block; }
+.acme-admin .postbox { min-width: 0; margin: 0 0 20px; border: 1px solid var(--line); border-radius: var(--round); box-shadow: none; }
+.acme-admin #submitdiv { border: 0; background: none; }
+.acme-admin #submitdiv .inside { margin: 0; padding: 0; }
+.acme-admin #major-publishing-actions { padding: 0; border: 0; background: none; }
+.acme-admin #publishing-action { float: none; width: 100%; margin: 0; }
+.acme-admin #publishing-action .spinner { position: absolute; margin: 12px 0 0 -30px; }
+
+/* 4. Felder */
+.acme-admin .acf-fields > .acf-field { padding: 20px 24px; border-color: var(--line); }
+.acme-admin .acf-label label { color: var(--ink); font-size: 14px; font-weight: 600; }
+.acme-admin .acf-label .description { color: var(--muted); font-size: 13px; }
+.acme-admin .acf-field :is(input:is([type=text], [type=number], [type=email], [type=url]), select, textarea) { min-height: 42px; border: 1px solid var(--field); border-radius: 8px; color: var(--ink); font-size: 14px; }
+.acme-admin .acf-field :is(input, select, textarea):focus { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); outline: 2px solid transparent; }
+.acme-admin .acf-input-append { height: 42px; box-sizing: border-box; border-color: var(--field); border-radius: 0 8px 8px 0; background: var(--soft); line-height: 30px; }
+.acme-admin .acf-field .acf-is-appended { border-radius: 8px 0 0 8px; }
+.acme-admin .acf-switch { border-radius: 8px; }
+.acme-admin .acf-switch.-on { border-color: var(--brand); background: var(--brand); }
+.acme-admin .acf-switch.-on .acf-switch-slider { border-color: var(--brand); }
+
+/* 5. Auswahl als Karten: weiterhin normale Radio-Felder, nur anders gezeigt */
+.acme-swatches .acf-radio-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.acme-swatches .acf-radio-list::before, .acme-swatches .acf-radio-list::after { content: none; }
+.acme-swatches .acf-radio-list li { margin: 0; }
+.acme-admin .acme-swatches .acf-radio-list label { display: block; padding: 10px 12px 12px; border: 1px solid var(--field); border-radius: var(--round); cursor: pointer; }
+.acme-admin .acme-swatches .acf-radio-list label::before { content: ""; display: block; height: 48px; margin-bottom: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--a) 60%, var(--s) 60%); }
+.acme-admin .acme-swatches .acf-radio-list label:has([value=ink]) { --a: #4338ca; --s: #e0e7ff; }
+.acme-admin .acme-swatches .acf-radio-list label:has([value=ocean]) { --a: #0f766e; --s: #ccfbf1; }
+.acme-admin .acme-swatches .acf-radio-list label:has([value=garnet]) { --a: #9f1239; --s: #ffe4e6; }
+.acme-admin .acme-swatches .acf-radio-list label:has(:checked) { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.acme-admin .acme-swatches .acf-radio-list label:has(:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+/* 6. Vorschau: Variablen setzt admin.js */
+.acme-preview { display: grid; justify-items: start; gap: 8px; padding: 24px; border-radius: var(--radius, 10px); background: var(--surface, #eef2ff); color: var(--ink); }
+.acme-preview i { margin-top: 8px; padding: 9px 16px; border-radius: var(--radius, 10px); background: var(--accent, #4338ca); color: #fff; font-style: normal; font-weight: 500; }
+
+/* 7. Buttons */
+.acme-admin .wrap .button { min-height: 40px; padding: 0 16px; border-color: var(--field); border-radius: 8px; background: #fff; color: var(--ink); }
+.acme-admin .wrap #publish { float: none; width: 100%; min-height: 44px; border-color: var(--brand); background: var(--brand); color: #fff; font-weight: 600; }
+.acme-admin .wrap #publish:hover { background: #3730a3; }
+.acme-reset { width: 100%; margin-top: 12px; padding: 8px; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+/* 8. Übersicht: Der Link im Titel deckt die ganze Karte ab */
+.acme-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 0; }
+.acme-card { position: relative; margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--round); }
+.acme-card:hover { border-color: var(--field); }
+.acme-card .dashicons { color: var(--brand); }
+.acme-card h2 { margin: 10px 0 4px; font-size: 16px; }
+.acme-card h2 a { color: var(--ink); text-decoration: none; }
+.acme-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.acme-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 960px) {
+	.acme-admin #poststuff #post-body { grid-template-columns: minmax(0, 1fr); }
+	.acme-admin #poststuff #post-body #postbox-container-1 { z-index: 5; top: auto; bottom: 0; padding: 12px 0; background: #fff; }
+}
+@media (max-width: 782px) {
+	.acme-admin { --gutter: 16px; }
+	/* Die Adminleiste ist hier fixiert; WordPress rechnet den Abstand auf #wpbody, das jetzt unter dem Kopf liegt. */
+	.acme-header { padding-top: 46px; }
+	.acme-admin #wpbody { padding-top: 0; }
+	.acme-logo { padding-top: 14px; }
+	.acme-header a { padding: 14px 0; }
+	.acme-admin .acf-fields > .acf-field[data-width] { float: none; width: auto !important; min-height: 0 !important; border-left: 0; } /* ACF setzt beides inline. */
+	.acme-admin .acf-field :is(input, select, textarea) { font-size: 16px; } /* Kein Zoom auf dem iPhone. */
+}

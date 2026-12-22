@@ -1,0 +1,129 @@
+{
+    "key": "group_acme_contact",
+    "title": "Kontakt",
+    "fields": [
+        {
+            "key": "field_acme_email",
+            "label": "E-Mail",
+            "name": "acme_email",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_acme_cta_label",
+            "label": "Text im Kontakt-Button",
+            "name": "acme_cta_label",
+            "type": "text",
+            "instructions": "Leer lassen: Der graue Text wird verwendet.",
+            "required": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_acme_notice_on",
+            "label": "Hinweisleiste",
+            "name": "acme_notice_on",
+            "type": "true_false",
+            "instructions": "Zeile ganz oben auf jeder Seite.",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "ui_on_text": "An",
+            "ui_off_text": "Aus"
+        },
+        {
+            "key": "field_acme_notice_text",
+            "label": "Text der Hinweisleiste",
+            "name": "acme_notice_text",
+            "type": "text",
+            "instructions": "Zum Beispiel Betriebsferien.",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_acme_notice_on",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_acme_social",
+            "label": "Social Links",
+            "name": "acme_social",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Link hinzufügen",
+            "sub_fields": [
+                {
+                    "key": "field_acme_social_label",
+                    "label": "Name",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_acme_social_url",
+                    "label": "Adresse",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acme-contact"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "modified": 1797933600
+}
